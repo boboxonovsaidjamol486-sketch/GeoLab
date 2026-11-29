@@ -1,0 +1,24 @@
+/* Dizayn tokenlari: tema almashganda faqat shu o'zgaruvchilar o'zgaradi. */
+:root {
+  --font: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.25rem; --fs-xl: 1.75rem; --fs-2xl: clamp(2rem, 4vw + .5rem, 3.25rem);
+  --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.5rem; --sp-6: 2.5rem; --sp-7: 4rem;
+  --r-sm: 6px; --r-md: 12px; --r-lg: 20px;
+  --ease: cubic-bezier(.2, .7, .2, 1); --dur: 160ms;
+}
+:root[data-theme='dark'] {
+  --bg: #070d13; --surface: #0e1822; --surface-2: #14212d; --line: #1f3140;
+  --text: #e8f0f4; --muted: #8aa0ae;
+  --accent: #3fd0c0; --on-accent: #04201d; --accent-2: #f0b35a;
+  --ok: #5fd39a; --bad: #ff7a70; --blue: #5b9cf5;
+  --glass: rgba(14, 24, 34, .62);
+  --glow: radial-gradient(60rem 30rem at 85% -10%, rgba(63, 208, 192, .10), transparent 60%);
+}
+:root[data-theme='light'] {
+  --bg: #f3f7f9; --surface: #ffffff; --surface-2: #e9f0f3; --line: #d3dfe5;
+  --text: #0c1a22; --muted: #52697a;
+  --accent: #0b8f82; --on-accent: #ffffff; --accent-2: #a8650a;
+  --ok: #17794f; --bad: #b3261e; --blue: #2b6fd6;
+  --glass: rgba(255, 255, 255, .7);
+  --glow: radial-gradient(60rem 30rem at 85% -10%, rgba(11, 143, 130, .08), transparent 60%);
+}

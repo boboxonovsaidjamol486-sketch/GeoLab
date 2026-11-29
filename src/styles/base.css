@@ -1,0 +1,13 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark light; }
+body { margin: 0; font: 400 var(--fs-md)/1.6 var(--font); color: var(--text); background: var(--glow), var(--bg); background-attachment: fixed; min-height: 100vh; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-sm); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--sp-4); top: var(--sp-4); z-index: 10; background: var(--accent); color: var(--on-accent); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-sm); }
+.t-display { font-size: var(--fs-2xl); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; max-width: 20ch; }
+.t-title { font-size: var(--fs-lg); font-weight: 600; }
+.t-lead { font-size: var(--fs-lg); color: var(--muted); max-width: 56ch; }
+.t-muted { color: var(--muted); font-size: var(--fs-sm); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

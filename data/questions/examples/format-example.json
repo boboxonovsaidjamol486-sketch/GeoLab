@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "section": "grade-8",
+  "questions": [
+    { "type": "single_choice", "topic": "namuna-mavzu", "difficulty": "easy", "points": 1,
+      "body": "NAMUNA: bitta to'g'ri javobli savol matni.",
+      "options": ["Variant A", "Variant B", "Variant C", "Variant D"], "correct": 1,
+      "explanation": "NAMUNA: to'g'ri javob nima uchun to'g'ri ekani.", "source": "Format namunasi" },
+    { "type": "multiple_choice", "body": "NAMUNA: bir nechta to'g'ri javobli savol.",
+      "options": ["Variant A", "Variant B", "Variant C", "Variant D"], "correct": [0, 2] },
+    { "type": "true_false", "body": "NAMUNA: fikr to'g'ri yoki noto'g'ri.", "correct": true },
+    { "type": "short_answer", "body": "NAMUNA: qisqa yozma javob.", "accepted": ["javob", "boshqa yozilishi"], "case_sensitive": false },
+    { "type": "numerical", "body": "NAMUNA: sonli javob.", "value": 12.5, "tolerance": 0.1 },
+    { "type": "long_answer", "body": "NAMUNA: batafsil yozma javob.", "rubric": "NAMUNA: baholash mezoni (ixtiyoriy)." },
+    { "type": "image", "body": "NAMUNA: rasm yoki xarita asosidagi savol.",
+      "media": { "url": "https://example.com/namuna.png", "alt": "NAMUNA: rasmning matnli tavsifi" },
+      "options": ["Variant A", "Variant B", "Variant C"], "correct": 0 },
+    { "type": "matching", "body": "NAMUNA: moslashtiring.",
+      "left": ["Chap 1", "Chap 2", "Chap 3"], "right": ["O'ng A", "O'ng B", "O'ng C", "O'ng D"],
+      "pairs": [[0, 1], [1, 0], [2, 3]] }
+  ]
+}
