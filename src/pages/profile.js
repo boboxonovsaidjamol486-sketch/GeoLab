@@ -12,13 +12,15 @@ export function ProfilePage() {
       return [
         h('section', { class: 'card' },
           h('h2', { class: 't-title' }, 'Shaxsiy ma\u2018lumotlar'),
-          h('p', { class: 't-muted' }, `Elektron pochta: ${user?.email ?? '\u2014'}`),
+          auth.isGuest(user)
+            ? h('p', { class: 't-muted' }, 'Siz mehmon sifatida kirgansiz: natijalar faqat shu brauzerda saqlanadi. Brauzer ma\u2018lumotlari tozalansa yoki chiqib ketsangiz, ular yo\u2018qoladi. Doimiy saqlash uchun akkaunt yarating.')
+            : h('p', { class: 't-muted' }, `Elektron pochta: ${user?.email ?? '\u2014'}`),
           Form({
             submitLabel: 'Saqlash',
             fields: [{ label: 'Ism', name: 'fullName', autocomplete: 'name', value: auth.displayName(user), validate: validateName }],
             onSubmit: async (v) => { await auth.updateProfile(v); return { message: 'Ism saqlandi.' }; },
           })),
-        h('section', { class: 'card' },
+        auth.isGuest(user) ? null : h('section', { class: 'card' },
           h('h2', { class: 't-title' }, 'Parolni o\u2018zgartirish'),
           Form({
             submitLabel: 'Parolni yangilash',
