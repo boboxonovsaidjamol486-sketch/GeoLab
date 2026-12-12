@@ -7,6 +7,16 @@ const card = (title, lead, ...rest) =>
   h('div', { class: 'auth-card card' }, h('h1', { class: 't-title auth-title' }, title), lead && h('p', { class: 't-muted' }, lead), ...rest);
 const alt = (text, href, label) => h('p', { class: 't-muted' }, text + ' ', h('a', { class: 'link', href }, label));
 
+const guestBlock = () => {
+  const msg = h('p', { class: 't-muted', role: 'alert' });
+  const btn = h('button', { type: 'button', class: 'btn btn-ghost', onclick: async () => {
+    btn.disabled = true; msg.textContent = '';
+    try { await auth.signInAsGuest(); }
+    catch (e) { console.error(e); btn.disabled = false; msg.textContent = 'Mehmon sifatida kirib bo\u2018lmadi: ' + (e?.message || e?.code || 'noma\u2019lum xato'); }
+  } }, 'Mehmon sifatida kirish');
+  return h('div', {}, h('p', { class: 't-muted' }, 'Yoki akkauntsiz sinab ko\u2018ring (natijalar faqat shu brauzerda saqlanadi):'), btn, msg);
+};
+
 export const LoginPage = () => card('Kirish', 'Natijalaringiz akkauntingizga bog\u2018langan.',
   Form({
     submitLabel: 'Kirish',
@@ -17,7 +27,8 @@ export const LoginPage = () => card('Kirish', 'Natijalaringiz akkauntingizga bog
     onSubmit: (v) => auth.signIn(v),
   }),
   h('p', {}, h('a', { class: 'link', href: '#/forgot' }, 'Parolni unutdingizmi?')),
-  alt('Akkaunt yo\u2018qmi?', '#/register', 'Ro\u2018yxatdan o\u2018tish'));
+  alt('Akkaunt yo\u2018qmi?', '#/register', 'Ro\u2018yxatdan o\u2018tish'),
+  guestBlock());
 
 export const RegisterPage = () => card('Ro\u2018yxatdan o\u2018tish', null,
   Form({
