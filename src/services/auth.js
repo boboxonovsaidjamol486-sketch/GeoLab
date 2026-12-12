@@ -3,6 +3,8 @@ import { getClient } from './supabase.js';
 const redirectTo = () => location.origin + location.pathname;
 const must = ({ data, error }) => { if (error) throw error; return data; };
 
+export const isGuest = (user) => !!user?.is_anonymous;
+
 export const displayName = (user) =>
   user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Foydalanuvchi';
 
@@ -17,6 +19,11 @@ export async function signUp({ email, password, fullName }) {
 export async function signIn({ email, password }) {
   const c = await getClient();
   return must(await c.auth.signInWithPassword({ email: email.trim(), password }));
+}
+// Mehmon: Supabase "anonymous sign-in". Oddiy `authenticated` foydalanuvchi (RLS o'zgarmaydi), faqat pochta/parolsiz.
+export async function signInAsGuest() {
+  const c = await getClient();
+  return must(await c.auth.signInAnonymously({ options: { data: { full_name: 'Mehmon' } } }));
 }
 export async function signOut() { must({ error: (await (await getClient()).auth.signOut()).error }); }
 export async function requestPasswordReset(email) {
